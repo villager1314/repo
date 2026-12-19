@@ -8,6 +8,13 @@ Versions below describe client behavior. Dates are omitted where the original re
 - Troubleshooting, maintenance and contribution guides; issue and pull-request templates.
 - CI checks and GitHub release publication with distinct Debian/Termux assets and checksums.
 
+## 0.5.2
+
+- Refresh F-Droid once with apkm update for SQLite caching, deduplicated translations and ranked, localized search.
+- Show candidates across sources and stop on ambiguous choices. Check device features and verify manifest identity before installing.
+- **Scripts:** repository installation now prompts once; pass -y for unattended installs and upgrades.
+- Add verified resumable downloads, bounded retries, operation locks, apkm history, bilingual logs and Bash/Zsh/Fish completions.
+
 ## 0.5.1
 
 - Preserve F-Droid localized names, summaries and descriptions for cached search.

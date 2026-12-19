@@ -93,4 +93,20 @@ Supply an official bundletool JAR and an installed Java runtime yourself. Neithe
 
 ## Application name lookup (0.5.1)
 
-After upgrading, run `apkm update` once to populate multilingual metadata. Search matches all indexed names, summaries and descriptions; `--names-only` matches repository names, Android IDs and display names, while `--exact` matches a complete name. Installation, download, reinstall, upgrade with explicit names, show/info, versions and policy accept a unique complete display name. Quote names containing spaces: `apkm install "Example App"`. Android IDs and exact repository names take precedence. Duplicate display names produce candidates and stop before device access/download; use the listed repository name/package ID and --source where needed. No fuzzy installation or automatic translation is performed. Existing remove behavior is unchanged.
+After upgrading, run `apkm update` once to populate multilingual metadata. Search matches all indexed names, summaries and descriptions; `--names-only` matches repository names, Android IDs and display names, while `--exact` matches a complete name. Installation, download, reinstall, upgrade with explicit names, show/info, versions and policy accept a unique complete display name. Quote names containing spaces: `apkm install "Example App"`. All complete names and IDs participate in ambiguity checks. Duplicate display names produce candidates and stop before device access/download; use the listed repository name/package ID and --source where needed. No fuzzy installation or automatic translation is performed. Existing remove behavior is unchanged.
+
+## 0.5.2: search, confirmation and history
+
+Run `apkm update` once after upgrading. On successful refresh F-Droid moves from legacy JSON to a per-source SQLite cache with app-level translations. Search filters before decoding candidate records, ranks full names, prefixes, substrings and body matches, and prefers the current locale. Custom indexes stay in JSON.
+
+```sh
+apkm search Termux
+apkm policy Termux
+apkm install com.termux --source fdroid -s
+apkm install com.termux --source fdroid
+apkm history --limit 10
+```
+
+Sources coexist; use `--source` and the package ID for collisions. Run upgrades separately by source if candidates conflict. Repository installs, reinstalls and upgrades show one plan and total bytes (including cached files); scripts and JSON clients must supply `-y` when installing. Local paths and download-only operations do not prompt. Installation is sequential with no rollback. The planner considers SDK, ABI and required features. APKG checks the selected manifest ID and version against repository metadata before installation and verifies the installed version afterward.
+
+Transient APK transfer errors allow up to three attempts. Repeating the same command resumes partial files if the server honors Range; otherwise the file restarts. The entire file must match the signed SHA256. Clean also removes managed partials in the default cache. Concurrent writers sharing a configuration directory fail fast. Successful installs, upgrades and removals are recorded from this release onward in `$XDG_CONFIG_HOME/apkm/history.jsonl` (default `~/.config/apkm/history.jsonl`), without serials, local paths or URLs. Packages ship command and option completions for Bash, Zsh and Fish; enable your shell's completion system.

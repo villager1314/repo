@@ -12,7 +12,7 @@
 | APK signing conflict / UPDATE_INCOMPATIBLE | The installed app and new APK may have different signing keys, including upstream versus F-Droid builds. Continue using the original channel, or back up/export data before consciously switching. APKM does not auto-uninstall to bypass this. |
 | No cache / stale search results | Run `apkm update SOURCE`. Search does not refresh automatically. `apkm source list` identifies configured sources. |
 | Mirror rollback rejected | The mirror is older than the verified cached index. Wait for synchronization or retain the current source. |
-| Duplicate app in multiple sources | Keep one source for the package; current catalog resolution rejects ambiguity. A source-priority/selection adapter is not implemented. |
+| Duplicate app in multiple sources | Run `apkm policy NAME` and select a package ID with `--source NAME`. Search shows all configured sources. |
 | Linux root but installation denied | Use authorized ADB. Root installation requires Android host `su` and `pm`, not Linux/chroot/PRoot uid 0. |
 | Termux gpgv says libgcrypt is too old | Try `apt install --only-upgrade libgcrypt libgpg-error`, then `gpgv --version` and `apt update`. If stale indexes cannot provide matching libraries, obtain the matching-architecture package from the official Termux source and validate it before manual recovery; see the Termux guide. |
 | Termux wants clang/LLVM/pip | Install with `apt install --no-install-recommends apkm`. Runtime dependencies remain required. |

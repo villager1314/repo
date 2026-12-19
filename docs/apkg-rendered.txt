@@ -4,44 +4,108 @@
        apkg - local APK installation backend
 
 [1mSYNOPSIS[0m
-       [1mapkg [22m[global-options] command [arguments]
+       [1mapkg [22m[global‐options] command [arguments]
 
 [1mCOMMANDS[0m
        [1minstall FILE.apk ...[0m
-              Install or update local single APKs. Calls adb install -r or An‐
-              droid  host  pm  install  -r  -S with APK bytes streamed through
-              standard input.
+              Install  local  APK, APKM, APKS or XAPK files. Calls adb install
+              ‐r or Android host pm install ‐r  ‐S  with  APK  bytes  streamed
+              through standard input.
 
        [1mlist   [22mList applications on the selected Android device.
 
-       [1minfo PACKAGE-ID[0m
+       [1minfo PACKAGE‐ID[0m
               Show the installed versionCode.
 
-       [1mremove PACKAGE-ID ...[0m
+       [1mremove PACKAGE‐ID ...[0m
               Uninstall after confirmation; application data may be removed by
               Android.
 
        [1mdoctor [22mCheck backend selection and target Android SDK/ABI.
 
 [1mGLOBAL OPTIONS[0m
-       --mode auto|adb|root, --serial SERIAL,  --json,  --no-progress,  --yes,
-       --version and --help. Options precede the command.
+       ‐‐mode auto|adb|root, ‐‐serial SERIAL, ‐‐json, ‐‐no‐progress, ‐y/‐‐yes,
+       ‐v/‐‐version and ‐h/‐‐help. Common global options may precede or follow
+       the command.
 
 [1mPERMISSIONS[0m
        ADB  requires  device  authorization,  not Android root.  Root mode re‐
-       quires Android host su and package-manager access; a Linux uid of  zero
+       quires Android host su and package‐manager access; a Linux uid of  zero
        is insufficient. No backend bypasses Android signature checks.
 
 [1mLIMITATIONS[0m
-       Supports single APK files only. No split APK/APKS/APKM containers.  Lo‐
-       cal  validation checks ZIP format and AndroidManifest.xml presence; An‐
-       droid performs the installation and signature checks.
+       Supports  one‐base split archives and universal bundletool APKS. Multi‐
+       variant toc.pb sets require optional ‐‐bundletool JAR  (and  separately
+       installed  Java) or prior device extraction. Unknown configuration tar‐
+       geting is rejected. OBB is skipped with an explicit  warning;  app  re‐
+       sources  may be incomplete.  Local validation checks ZIP format and An‐
+       droidManifest.xml presence; Android performs the installation and  sig‐
+       nature checks.
 
 [1mEXIT STATUS[0m
-       See apkm(1). A successful installation requires Android to report  Suc‐
+       See  apkm(1). A successful installation requires Android to report Suc‐
        cess.
 
 [1mSEE ALSO[0m
        [1mapkm[22m(1), [1madb[22m(1)
 
-apkg 0.3.1                        2026-10-05                           [4mAPKG[24m(1)
+
+[1mUNINSTALL[0m
+       Use Android package IDs, even when the repository uses a different  ap‐
+       plication  name.   No  repository  index or network access is required.
+       APKM delegates removal to APKG.  All IDs are validated before confirma‐
+       tion or device access.  Duplicate IDs are removed once; absent applica‐
+       tions are skipped.  Successful removal requires Android Success  and  a
+       subsequent  absence  check.  Removal normally deletes application data.
+       Noninteractive and JSON use require ‐‐yes.  Stop on the first  failure;
+       applications already removed remain removed.
+
+[1mLANGUAGE[0m
+       This manual is in English. Help uses Chinese for zh locales and English
+       otherwise.   Use  LANG=C  apkm  ‐‐help or LANG=C apkg ‐‐help to request
+       English help.
+
+
+[1mARCHIVES[0m
+       For one‐base archives, select compatible ABI splits, closest known den‐
+       sity splits, and all language splits. Check package IDs,  versions  and
+       split  dependencies.  ADB uses install‐multiple. Root uses install‐cre‐
+       ate/write/commit and attempts install‐abandon on failure. Android vali‐
+       dates signatures at commit.   Temporary  extracted  APKs  are  removed;
+       original local archives are retained.  Archive installation includes an
+       installed‐version  check. Limits: 2048 ZIP entries, 512 APKs, 2 GiB per
+       entry and 8 GiB total declared uncompressed size.
+
+
+[1mDEFAULT BACKEND[0m
+       ADB is the default: apkg install PATH. Root requires ‐‐mode root.   Ex‐
+       plicit  ‐‐mode  auto permits authorized ADB to verified host‐root fall‐
+       back.
+
+
+[1mHELP[0m
+       Running without arguments prints help and exits  successfully,  without
+       accessing  a  device  or  repository.  Use ‐h or ‐‐help for help, ‐v or
+       ‐‐version for the version, and ‐y or ‐‐yes to skip uninstall  confirma‐
+       tion.
+
+
+[1mDPKG STYLE ALIASES[0m
+       ‐i/‐‐install   PATH  ...;  ‐r/‐‐remove  ID  ...;  ‐l/‐‐list  [PATTERN];
+       ‐s/‐‐status  ID;  ‐I/‐‐info  PATH;  ‐c/‐‐contents  PATH.    info/status
+       queries  a  device, while file‐info/‐I inspects local metadata offline.
+       contents lists ZIP entries offline. list supports ‐‐system  or  ‐‐user‐
+       apps.  ‐h/‐?/‐‐help shows help. ‐‐simulate/‐‐dry‐run previews local in‐
+       stalls  and  removals; ‐s is reserved for installed status, not simula‐
+       tion.  ‐‐bundletool JAR uses user‐installed Java and an official JAR to
+       extract a device set from complex APKS archives. No external JAR is au‐
+       tomatically downloaded.
+
+
+[1mVERIFICATION AND HISTORY[0m
+       Repository installs check the selected manifest ID and  version  before
+       submission.   After installing, verify the installed version. Confirmed
+       changes are recorded locally and can be read with apkm history. Concur‐
+       rent APKG writers fail when busy.
+
+apkg 0.5.2                        2026‐12‐20                           [4mAPKG[24m(1)

@@ -1,0 +1,9 @@
+usage: apkm search [-h] [--names-only] [--exact] keyword [keyword ...]
+
+positional arguments:
+  keyword
+
+options:
+  -h, --help    show this help message and exit
+  --names-only  Match names and package IDs only
+  --exact       Match a full name or package ID

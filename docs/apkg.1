@@ -1,4 +1,4 @@
-.TH APKG 1 "2026-10-16" "apkg 0.5.1" "User Commands"
+.TH APKG 1 "2026-12-20" "apkg 0.5.2" "User Commands"
 .SH NAME
 apkg \- local APK installation backend
 .SH SYNOPSIS
@@ -80,3 +80,8 @@ contents lists ZIP entries offline. list supports --system or --user-apps.
 -s is reserved for installed status, not simulation.
 --bundletool JAR uses user-installed Java and an official JAR to extract a device
 set from complex APKS archives. No external JAR is automatically downloaded.
+
+.SH VERIFICATION AND HISTORY
+Repository installs check the selected manifest ID and version before submission.
+After installing, verify the installed version. Confirmed changes are recorded
+locally and can be read with apkm history. Concurrent APKG writers fail when busy.

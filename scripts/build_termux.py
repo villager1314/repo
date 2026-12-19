@@ -5,7 +5,7 @@ from pathlib import Path
 import build as signing
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX=Path('/data/data/com.termux/files/usr')
-VERSION='0.5.1-1'
+VERSION='0.5.2-1'
 def build_termux(key=None,private_key=None):
  if private_key:
   import pgpy
@@ -28,6 +28,7 @@ def build_termux(key=None,private_key=None):
  shutil.copy(ROOT/'docs/TERMUX.md',target/'share/doc/apkm/README.md')
  shutil.copy(ROOT/'LICENSE',target/'share/doc/apkm/copyright')
  shutil.copy(ROOT/'site/keys/apkm.gpg',target/'share/apkm-keyring.gpg')
+ signing.completions(target)
  (stage/'DEBIAN').mkdir()
  (stage/'DEBIAN/control').write_text(f'Package: apkm\nVersion: {VERSION}\nArchitecture: all\nMaintainer: APKM Project <apkm@example.invalid>\nDepends: python (>= 3.9), android-tools, gpgv\nSuggests: man\nSection: utils\nPriority: optional\nHomepage: https://github.com/villager1314/repo\nDescription: APK repository client and Android installer for Termux\n Provides apkm and apkg, installed under the standard com.termux prefix.\n')
  dest=ROOT/'site/termux';dest.mkdir(parents=True,exist_ok=True)

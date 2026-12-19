@@ -8,7 +8,7 @@ APKM 是 APK 源客户端，APKG 是安装后端。这里的 APKM 与 `.apkm` �
 
 [![CI](https://github.com/villager1314/repo/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/ci.yml)
 [![Pages](https://github.com/villager1314/repo/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/version-0.5.1-blue)](https://github.com/villager1314/repo/releases)
+[![Version](https://img.shields.io/badge/version-0.5.2-blue)](https://github.com/villager1314/repo/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 从签名 APK 软件源下载应用，通过 ADB 或安卓宿主 root 安装。
@@ -84,7 +84,7 @@ sudo apt update
 sudo apt install --no-install-recommends apkm
 ```
 
-也可以先安装随附的本地 deb：`sudo apt install ./apkm_0.5.1-1_all.deb`。
+也可以先安装随附的本地 deb：`sudo apt install ./apkm_0.5.2-1_all.deb`。
 包包含 apkm、apkg、两份 man 手册和 APK 源公钥。
 
 ## Arch / Arch Linux ARM 安装
@@ -159,7 +159,7 @@ python3 scripts/add_apk.py 软件名 /路径/软件.apk --key FINGERPRINT --desc
 
 脚本复制 APK 到 `site/android/apks/`，更新 revision 和 SHA256，并重新签名。
 提交更新的 site/android/ 即可部署。没有 APK 时目录含 .gitkeep。
-此添加脚本仍只处理独立 APK；客户端 0.5.1 可安装单套基础 APK＋拆分包的 APKM/APKS/XAPK。OBB 跳过并提示；bundletool 多变体 APKS 可使用 --bundletool JAR 适配器（需另装 Java）。详见 [归档安装](docs/ARCHIVES.md)。
+此添加脚本仍只处理独立 APK；客户端 0.5.2 可安装单套基础 APK＋拆分包的 APKM/APKS/XAPK。OBB 跳过并提示；bundletool 多变体 APKS 可使用 --bundletool JAR 适配器（需另装 Java）。详见 [归档安装](docs/ARCHIVES.md)。
 软件名 apkm 与 .apkm 容器格式没有关系。
 
 ## 重新构建
@@ -216,7 +216,7 @@ apkm --yes remove com.example.app
 LANG=C apkm --help
 ```
 
-卸载使用安卓包名，无需源索引；通常删除应用数据。help 随系统语言选择中英文，man 为英文；运行日志仍主要为中文。
+卸载使用安卓包名，无需源索引；通常删除应用数据。help 随系统语言选择中英文，man 为英文；运行日志随语言环境切换。
 
 ## 文档与故障排查
 
@@ -225,7 +225,7 @@ LANG=C apkm --help
 - [版本历史](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [验证范围](VALIDATION.md)
 - [发布与下载](https://github.com/villager1314/repo/releases)
 
-## APKM / APKS / XAPK 安装（0.5.1）
+## APKM / APKS / XAPK 安装（0.5.2）
 
 ```sh
 apkg install ./应用.apkm
@@ -235,11 +235,11 @@ apkg --mode root install ./应用.xapk
 
 APK 集合一次性提交，Android 验证签名。ABI 依据目标设备选择、密度取最接近的一份、语言包保留；未知配置拒绝安装。临时解压文件始终清理，用户原始归档保留。含 OBB 时明确提示未安装扩展数据；APK 成功不代表游戏资源齐全。使用范围和限制见 [归档说明](docs/ARCHIVES.md)。
 
-## 帮助和简写（0.5.1）
+## 帮助和简写（0.5.2）
 
-直接运行 `apkm` 或 `apkg` 显示帮助；`-h` / `--help` 查看帮助，`-v` / `--version` 查看版本，`-y` / `--yes` 跳过卸载确认。全局参数可前置或后置，例如 `apkg -y remove com.example.app`。
+直接运行 `apkm` 或 `apkg` 显示帮助；`-h` / `--help` 查看帮助，`-v` / `--version` 查看版本，`-y` / `--yes` 跳过源安装、卸载和清理确认。全局参数可前置或后置，例如 `apkg -y remove com.example.app`。
 
-## 四步改进（0.5.1）
+## 四步改进（0.5.2）
 
 新增 show/reinstall/download、本地路径安装、APKG 的 -i/-r/-l/-s/-I/-c、缓存列表与已安装/可升级筛选、本地包信息、缓存统计和限定清理、预演、选源、按 versionCode 选版本、连接范围升级锁定，以及可选 bundletool 适配器。
 
@@ -247,6 +247,22 @@ APK 集合一次性提交，Android 验证签名。ABI 依据目标设备选择�
 
 [详细命令](docs/COMMANDS.md) · [逐项可行性与四步结果](docs/FOUR-STEPS.md)。未实现的建议均有标注，不能视为完整 APT/DPKG 兼容。
 
-## 应用名称检索（0.5.1）
+## 应用名称检索（0.5.2）
 
-升级后先运行一次 `apkm update`，补齐多语言元数据。搜索覆盖索引中的各语言名称、简介和描述；`--names-only` 仅查源内名称、安卓包名和显示名称，`--exact` 匹配完整名称。安装、下载、重装、指定应用升级及详情/版本查询支持唯一的完整显示名称，例如 `apkm install "应用名称"`。含空格的名称需要引号。精确源内名称和包名优先；显示名称重名时列出候选并停止，不连接设备或下载，改用准确名称/包名及必要的 `--source`。不做模糊名称自动安装或自动翻译。卸载名称规则维持原有行为。
+升级后先运行一次 `apkm update`，补齐多语言元数据。搜索覆盖索引中的各语言名称、简介和描述；`--names-only` 仅查源内名称、安卓包名和显示名称，`--exact` 匹配完整名称。安装、下载、重装、指定应用升级及详情/版本查询支持唯一的完整显示名称，例如 `apkm install "应用名称"`。含空格的名称需要引号。完整名称和包名一起检查歧义；重名时列出候选并停止，不连接设备或下载，改用准确名称/包名及必要的 `--source`。不做模糊名称自动安装或自动翻译。卸载名称规则维持原有行为。
+
+## 0.5.2：搜索、安装确认与历史
+
+升级后运行一次 `apkm update`。F-Droid 的旧 JSON 缓存在刷新成功后换成 SQLite，多语言介绍按应用保存，搜索时只解析命中的候选条目。自建源仍使用 JSON。默认按完整名称、前缀、名称包含、内容匹配排序。界面跟随语言环境，中文缺失时回退到可用名称。
+
+```sh
+apkm search Termux
+apkm policy Termux
+apkm install com.termux --source fdroid -s
+apkm install com.termux --source fdroid
+apkm history --limit 10
+```
+
+多源可以并存；名称或包名冲突时用 `--source` 和准确包名消歧。批量升级遇到冲突时停止，请分源升级。源安装、重装和升级先展示整批计划与总大小（含缓存）；非交互或 JSON 模式有实际安装时需 `-y`。仅下载、本地文件安装不要求此确认。逐个安装，失败不回滚。按设备 API、ABI 和功能筛选版本；安装前核对包名及版本，安装后复核版本。
+
+网络中断后重新运行同一命令可续传，服务器不支持时重新下载。每个文件最多尝试三次，完成后校验完整 SHA256。`clean` 也会清除默认缓存内受管理的续传文件。相同配置目录内并发写操作遇忙退出。历史只记录此版本起成功的安装、更新和卸载，保存在 `$XDG_CONFIG_HOME/apkm/history.jsonl`（默认 `~/.config/apkm/history.jsonl`），不记录设备序列号、下载地址和本地文件路径。软件包附带 Bash、Zsh 和 Fish 的命令及常用选项补全，需启用对应 Shell 的补全机制。

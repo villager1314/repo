@@ -4,21 +4,21 @@
        apkm - signed Android APK repository client
 
 [1mSYNOPSIS[0m
-       [1mapkm [22m[global-options] command [arguments]
+       [1mapkm [22m[global‐options] command [arguments]
 
 [1mDESCRIPTION[0m
        Download  verified APK files from configured HTTPS repositories and in‐
        voke apkg to install them on an authorized Android target.
 
 [1mCOMMANDS[0m
-       [1msource add NAME URL --keyring PATH[0m
+       [1msource add NAME URL ‐‐keyring PATH[0m
               Verify and add a repository using a  previously  trusted  binary
               GPG keyring.
 
-       [1msource add NAME URL --type fdroid [--keyring PATH][0m
-              Add   a  GPG-signed  F-Droid  v1  repository.  The  official  f-
+       [1msource add NAME URL ‐‐type fdroid [‐‐keyring PATH][0m
+              Add   a  GPG‐signed  F‐Droid  v1  repository.  The  official  f‐
               droid.org/repo uses the bundled official key; other repositories
-              require --keyring.  Stable variants are selected by Android  API
+              require ‐‐keyring.  Stable variants are selected by Android  API
               and ABI.
 
        [1msource list | source remove NAME[0m
@@ -29,7 +29,7 @@
               Search,  info, install and upgrade use the local verified cache.
               Legacy 0.2.0 caches are reused; missing caches require update.
 
-       [1msource set-url NAME URL[0m
+       [1msource set‐url NAME URL[0m
               Verify a mirror index using the existing trusted key  and  roll‐
               back  checks,  then  replace  the source URL while retaining the
               source name.
@@ -37,57 +37,62 @@
        [1msearch KEYWORD | info NAME[0m
               Search or inspect repository applications.
 
-       [1minstall [--download-only] [--output-dir PATH] NAME ...[0m
-              Download, verify and optionally install single APK files.  After
-              successful  installation  and  installed-version   confirmation,
-              delete  the  downloaded  APK  by  default.  Failed  installs and
-              --download-only retain it.  Use --keep-apk with install  or  up‐
-              grade to retain successful downloads.
+       [1minstall [‐‐download‐only] [‐‐output‐dir PATH] NAME ...[0m
+              Download,  verify  and  optionally  install  APKs  or   declared
+              APKM/APKS/XAPK  archives.  After successful installation and in‐
+              stalled‐version confirmation, delete the downloaded APK  by  de‐
+              fault.  Failed  installs  and  ‐‐download‐only  retain  it.  Use
+              ‐‐keep‐apk with install or upgrade to  retain  successful  down‐
+              loads.
 
        [1mupgrade [NAME ...][0m
               Upgrade  installed  applications  recognized  by  the configured
               repositories.
 
        [1mlist | doctor[0m
-              List Android applications or diagnose the backend.
+              List cached repository entries or  diagnose  the  backend.   Use
+              list  ‐‐installed  or  ‐‐upgradable  to  filter repository‐known
+              apps; apkg list lists all installed package IDs.
 
-       [1mremove PACKAGE-ID ...[0m
+       [1mremove PACKAGE‐ID ...[0m
               Uninstall after confirmation. Package IDs  are  Android  package
               names.
 
 [1mGLOBAL OPTIONS[0m
-       Place global options before the command.
+       Common global options may appear before or after the command.
 
-       [1m--mode auto|adb|root[0m
-              Prefer  authorized  ADB in auto mode; otherwise verify local An‐
-              droid host root.
+       [1m‐‐mode auto|adb|root[0m
+              ADB  is the default. Use ‐‐mode root explicitly for Android host
+              root.  Use ‐‐mode auto to prefer ADB and  allow  verified  host‐
+              root fallback.
 
-       [1m--serial SERIAL[0m
-              Select an ADB device. Required when multiple  devices  are  con‐
+       [1m‐‐serial SERIAL[0m
+              Select  an  ADB  device. Required when multiple devices are con‐
               nected.
 
-       [1m--json [22mEmit newline-delimited JSON events.
+       [1m‐‐json [22mEmit newline‐delimited JSON events.
 
-       [1m--no-progress[0m
+       [1m‐‐no‐progress[0m
               Disable intermediate download progress events.
 
-       [1m--yes  [22mSkip uninstall confirmation, not Android authorization.
+       [1m‐y, ‐‐yes[0m
+              Skip repository install, removal and clean confirmations.
 
-       [1m--version | --help[0m
-              Show version or help. Subcommands accept --help.
+       [1m‐v, ‐‐version | ‐h, ‐‐help[0m
+              Show version or help. Subcommands accept ‐‐help.
 
 [1mFILES[0m
-       [4m$XDG_CONFIG_HOME/apkm/sources.json[24m  or ~/.config/apkm/sources.json con‐
+       [4m$XDG_CONFIG_HOME/apkm/sources.json[24m or ˜/.config/apkm/sources.json  con‐
        tains repository URLs and trusted keyring paths.
 
-       [4m$XDG_CACHE_HOME/apkm/apks/[24m or ~/.cache/apkm/apks/ stores verified down‐
+       [4m$XDG_CACHE_HOME/apkm/apks/[24m or ˜/.cache/apkm/apks/ stores verified down‐
        loads.
 
 [1mSECURITY[0m
-       Repository signatures and APK hashes are verified before  installation.
-       Do  not  trust a public key solely because it arrived from the same un‐
+       Repository  signatures and APK hashes are verified before installation.
+       Do not trust a public key solely because it arrived from the  same  un‐
        trusted site.  APK update signing compatibility is enforced by Android.
-       Linux root and PRoot simulated root do not imply Android host root  ac‐
+       Linux  root and PRoot simulated root do not imply Android host root ac‐
        cess.
 
 [1mPROGRESS[0m
@@ -96,11 +101,85 @@
 
 [1mEXIT STATUS[0m
        0 success; 1 general or partial failure; 2 invalid usage/configuration;
-       3  backend/authorization  failure; 4 integrity/index failure; 5 Android
-       operation failure; 130 interrupted. Network  or  filesystem  exceptions
+       3 backend/authorization failure; 4 integrity/index failure;  5  Android
+       operation  failure;  130  interrupted. Network or filesystem exceptions
        may return 1.
 
 [1mSEE ALSO[0m
        [1mapkg[22m(1), [1madb[22m(1)
 
-apkm 0.3.1                        2026-10-05                           [4mAPKM[24m(1)
+
+[1mUNINSTALL[0m
+       Use Android package IDs, even when the repository uses a different  ap‐
+       plication  name.   No  repository  index or network access is required.
+       APKM delegates removal to APKG.  All IDs are validated before confirma‐
+       tion or device access.  Duplicate IDs are removed once; absent applica‐
+       tions are skipped.  Successful removal requires Android Success  and  a
+       subsequent  absence  check.  Removal normally deletes application data.
+       Noninteractive and JSON use require ‐‐yes.  Stop on the first  failure;
+       applications already removed remain removed.
+
+[1mLANGUAGE[0m
+       This manual is in English. Help uses Chinese for zh locales and English
+       otherwise.   Use  LANG=C  apkm  ‐‐help or LANG=C apkg ‐‐help to request
+       English help.
+
+
+[1mARCHIVE SOURCES[0m
+       Custom signed index entries may declare format apk, apkm, apks or xapk.
+       Size and SHA256 cover the entire  archive;  absent  format  means  apk.
+       Archive  layout  support and OBB skipping follow apkg(1). F‐Droid still
+       selects standalone  APKs.  The  add_apk.py  maintainer  helper  remains
+       standalone‐APK only.
+
+
+[1mHELP[0m
+       Running  without  arguments prints help and exits successfully, without
+       accessing a device or repository. Use ‐h or  ‐‐help  for  help,  ‐v  or
+       ‐‐version  for the version, and ‐y or ‐‐yes to skip repository install,
+       removal and clean confirmations.
+
+
+[1mADDITIONAL COMMANDS[0m
+       show aliases info. download NAME downloads only; reinstall NAME permits
+       equal versionCode without downgrading.  install  PATH  delegates  local
+       files  to  apkg.  versions NAME lists cached variants; policy NAME dis‐
+       plays cached candidates.  ‐‐source NAME selects one configured  source;
+       NAME=CODE  selects a numeric versionCode.  list accepts a glob pattern,
+       ‐‐installed and ‐‐upgradable.  cache‐info reports managed  download/in‐
+       dex  sizes.  clean  removes  managed downloads only, retaining indexes,
+       user filenames, symlinks and custom output directories.  clean requires
+       confirmation or ‐y unless  empty.   hold/unhold/showhold  manage  holds
+       scoped to the ADB connection serial or local root connection; these af‐
+       fect  upgrade  only.  Wireless  port  changes change scope.  ‐s/‐‐simu‐
+       late/‐‐dry‐run previews install, upgrade, remove or clean without down‐
+       loads or device modifications. Local‐file previews do not perform  tar‐
+       get  split  selection.   Other  mutating  commands reject simulation. A
+       batch plan is not an atomic transaction.
+
+
+[1mAPPLICATION NAMES[0m
+       Run apkm update after upgrading to populate multilingual names.  Search
+       includes  localized names, summaries and descriptions. ‐‐names‐only ex‐
+       cludes descriptions; ‐‐exact matches complete names. Repository  opera‐
+       tions  accept unique full display names; quote names containing spaces.
+       All full names and IDs are checked for conflicts. Ambiguous names  stop
+       with candidates before installation.
+
+
+[1mREPOSITORY OPERATIONS[0m
+       A  successful  F‐Droid  update  migrates  old  JSON  indexes to SQLite.
+       Search is ranked and follows the locale. Use  policy  NAME  to  compare
+       sources.   Install,  reinstall  and upgrade prompt once after computing
+       the plan (including cached sizes); use ‐y for  scripts  and  JSON.  Use
+       ‐‐source  and  an  ID for conflicts.  SDK, ABI and device features con‐
+       strain selection. APK transfers retry transient failures  up  to  three
+       attempts, resume when supported, and verify the whole file.  Clean also
+       removes managed partial downloads. Concurrent writers fail when busy.
+
+[1mHISTORY[0m
+       [1mhistory  [‐‐limit  N]  [22mShow recent confirmed changes, newest first (de‐
+       fault 30). Stored  in  $XDG_CONFIG_HOME/apkm/history.jsonl  or  ˜/.con‐
+       fig/apkm/history.jsonl.
+
+apkm 0.5.2                        2026‐12‐20                           [4mAPKM[24m(1)

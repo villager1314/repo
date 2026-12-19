@@ -1,4 +1,4 @@
-.TH APKM 1 "2026-10-16" "apkm 0.5.1" "User Commands"
+.TH APKM 1 "2026-12-20" "apkm 0.5.2" "User Commands"
 .SH NAME
 apkm \- signed Android APK repository client
 .SH SYNOPSIS
@@ -65,7 +65,7 @@ Emit newline-delimited JSON events.
 Disable intermediate download progress events.
 .TP
 .B -y, --yes
-Skip uninstall confirmation, not Android authorization.
+Skip repository install, removal and clean confirmations.
 .TP
 .B -v, --version | -h, --help
 Show version or help. Subcommands accept --help.
@@ -112,7 +112,7 @@ standalone APKs. The add_apk.py maintainer helper remains standalone-APK only.
 .SH HELP
 Running without arguments prints help and exits successfully, without accessing
 a device or repository. Use -h or --help for help, -v or --version for the
-version, and -y or --yes to skip uninstall confirmation.
+version, and -y or --yes to skip repository install, removal and clean confirmations.
 
 .SH ADDITIONAL COMMANDS
 show aliases info. download NAME downloads only; reinstall NAME permits equal
@@ -127,11 +127,23 @@ hold/unhold/showhold manage holds scoped to the ADB connection serial or local
 root connection; these affect upgrade only. Wireless port changes change scope.
 -s/--simulate/--dry-run previews install, upgrade, remove or clean without downloads
 or device modifications. Local-file previews do not perform target split selection.
-Other mutating commands reject simulation. Plans are per item, not atomic transactions.
+Other mutating commands reject simulation. A batch plan is not an atomic transaction.
 
 .SH APPLICATION NAMES
 Run apkm update after upgrading to populate multilingual names. Search includes
 localized names, summaries and descriptions. --names-only excludes descriptions;
 --exact matches complete names. Repository operations accept unique full display
-names; quote names containing spaces. Exact repository names and Android IDs
-take precedence. Ambiguous names stop with candidates before installation.
+names; quote names containing spaces. All full names and IDs are checked for conflicts. Ambiguous names stop with candidates before installation.
+
+.SH REPOSITORY OPERATIONS
+A successful F-Droid update migrates old JSON indexes to SQLite.
+Search is ranked and follows the locale. Use policy NAME to compare sources.
+Install, reinstall and upgrade prompt once after computing the plan (including
+cached sizes); use -y for scripts and JSON. Use --source and an ID for conflicts.
+SDK, ABI and device features constrain selection. APK transfers retry transient
+failures up to three attempts, resume when supported, and verify the whole file.
+Clean also removes managed partial downloads. Concurrent writers fail when busy.
+.SH HISTORY
+.B history [--limit N]
+Show recent confirmed changes, newest first (default 30). Stored in
+$XDG_CONFIG_HOME/apkm/history.jsonl or ~/.config/apkm/history.jsonl.

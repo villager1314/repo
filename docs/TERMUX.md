@@ -233,7 +233,7 @@ man apkm
 man apkg
 ```
 
-卸载使用安卓包名，通常删除应用数据，不需要更新索引；交互模式不加 --yes 会询问确认。英文 man 已包含卸载说明。help 在 zh 语言环境显示中文，其余显示英文，运行日志仍主要为中文。
+卸载使用安卓包名，通常删除应用数据，不需要更新索引；交互模式不加 --yes 会询问确认。英文 man 已包含卸载说明。help 在 zh 语言环境显示中文，其余显示英文，运行日志随语言环境切换。
 
 ## APKM / APKS / XAPK（0.4.0）
 
@@ -245,7 +245,7 @@ apkg install "$HOME/应用.apks"
 apkg --mode root install "$HOME/应用.xapk"
 ```
 
-仍需已授权的 ADB 或真正的安卓宿主 root。OBB 不部署；临时文件自动清理、原始归档保留。单套拆分包和 universal APKS 可用；多设备变体的 bundletool APKS 应先按设备提取。详见 [归档说明](https://github.com/villager1314/repo/blob/main/docs/ARCHIVES.md)。安装前会解压归档中的 APK，需要足够临时空间；不添加 Java 或 Python 第三方依赖。
+仍需已授权的 ADB 或真正的安卓宿主 root。OBB 不部署；临时文件自动清理、原始归档保留。单套拆分包和 universal APKS 可用；多设备变体需要 --bundletool JAR 与 Java。详见 [归档说明](https://github.com/villager1314/repo/blob/main/docs/ARCHIVES.md)。安装前会解压归档中的 APK，需要足够临时空间；不添加 Java 或 Python 第三方依赖。
 
 0.4.1 起默认 ADB：`apkg install 路径` 和 `apkm install 软件名` 可省略 `--mode adb`。root 仍使用 `--mode root`；`--mode auto` 可显式启用自动回退。
 
@@ -267,4 +267,20 @@ apkm clean --simulate
 
 ## 应用名称检索（0.5.1）
 
-升级后先运行一次 `apkm update`，补齐多语言元数据。搜索覆盖索引中的各语言名称、简介和描述；`--names-only` 仅查源内名称、安卓包名和显示名称，`--exact` 匹配完整名称。安装、下载、重装、指定应用升级及详情/版本查询支持唯一的完整显示名称，例如 `apkm install "应用名称"`。含空格的名称需要引号。精确源内名称和包名优先；显示名称重名时列出候选并停止，不连接设备或下载，改用准确名称/包名及必要的 `--source`。不做模糊名称自动安装或自动翻译。卸载名称规则维持原有行为。
+升级后先运行一次 `apkm update`，补齐多语言元数据。搜索覆盖索引中的各语言名称、简介和描述；`--names-only` 仅查源内名称、安卓包名和显示名称，`--exact` 匹配完整名称。安装、下载、重装、指定应用升级及详情/版本查询支持唯一的完整显示名称，例如 `apkm install "应用名称"`。含空格的名称需要引号。完整名称和包名一起检查歧义；重名时列出候选并停止，不连接设备或下载，改用准确名称/包名及必要的 `--source`。不做模糊名称自动安装或自动翻译。卸载名称规则维持原有行为。
+
+## 0.5.2：搜索、安装确认与历史
+
+升级后运行一次 `apkm update`。F-Droid 的旧 JSON 缓存在刷新成功后换成 SQLite，多语言介绍按应用保存，搜索时只解析命中的候选条目。自建源仍使用 JSON。默认按完整名称、前缀、名称包含、内容匹配排序。界面跟随语言环境，中文缺失时回退到可用名称。
+
+```sh
+apkm search Termux
+apkm policy Termux
+apkm install com.termux --source fdroid -s
+apkm install com.termux --source fdroid
+apkm history --limit 10
+```
+
+多源可以并存；名称或包名冲突时用 `--source` 和准确包名消歧。批量升级遇到冲突时停止，请分源升级。源安装、重装和升级先展示整批计划与总大小（含缓存）；非交互或 JSON 模式有实际安装时需 `-y`。仅下载、本地文件安装不要求此确认。逐个安装，失败不回滚。按设备 API、ABI 和功能筛选版本；安装前核对包名及版本，安装后复核版本。
+
+网络中断后重新运行同一命令可续传，服务器不支持时重新下载。每个文件最多尝试三次，完成后校验完整 SHA256。`clean` 也会清除默认缓存内受管理的续传文件。相同配置目录内并发写操作遇忙退出。历史只记录此版本起成功的安装、更新和卸载，保存在 `$XDG_CONFIG_HOME/apkm/history.jsonl`（默认 `~/.config/apkm/history.jsonl`），不记录设备序列号、下载地址和本地文件路径。软件包附带 Bash、Zsh 和 Fish 的命令及常用选项补全，需启用对应 Shell 的补全机制。

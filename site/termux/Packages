@@ -219,3 +219,20 @@ Homepage: https://github.com/villager1314/repo
 Description: APK repository client and Android installer for Termux
  Provides apkm and apkg, installed under the standard com.termux prefix.
 
+Package: apkm
+Version: 0.5.2-1
+Architecture: all
+Maintainer: APKM Project <apkm@example.invalid>
+Depends: python (>= 3.9), android-tools, gpgv
+Suggests: man
+Filename: ./apkm_0.5.2-1_all.deb
+Size: 40188
+MD5sum: e3691294154c691e6078fd061abbb9b1
+SHA1: f081b9418e2d0ca5b139e848be75933f5fcad4f9
+SHA256: 3652510e0f061acc76a080ba1b5afa7bf0075dfd34e1b24c02dbc27b1fde0c1d
+Section: utils
+Priority: optional
+Homepage: https://github.com/villager1314/repo
+Description: APK repository client and Android installer for Termux
+ Provides apkm and apkg, installed under the standard com.termux prefix.
+

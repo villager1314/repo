@@ -13,7 +13,7 @@ class CacheTests(unittest.TestCase):
    root=Path(d);self.fixture(root)
    with patch.object(m,'CONFIG',root),patch.object(m,'fetch',side_effect=AssertionError('unexpected network')),patch.object(m,'refresh',side_effect=AssertionError('unexpected refresh')),contextlib.redirect_stdout(io.StringIO()) as out:
     for command in [['search','test'],['info','test']]:self.assertEqual(m.main(command),0)
-   self.assertIn('本地索引',out.getvalue());self.assertIn('test',out.getvalue())
+   self.assertRegex(out.getvalue(),'本地索引|local index');self.assertIn('test',out.getvalue())
  def test_missing_cache_guidance_no_network(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);self.fixture(root);(root/'indexes/f.json').unlink()

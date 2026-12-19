@@ -56,3 +56,9 @@ Default backend parser behavior and explicit root/auto modes are checked. Existi
 ## 0.5.1 name lookup
 
 90 tests pass, including multilingual metadata retention, search scopes, exact Unicode-normalized name resolution, version pinning, and ambiguous-name rejection before backend/download. Physical-device coverage is unchanged.
+
+## 0.5.2
+
+100 tests, including SQLite migration, ranked multilingual search, same-name sources, feature fallback, pre-install ID/version checks for APK and split archives, confirmation cancellation, writer contention, partial transfers and history. The integration tests use a simulated authorized ADB device. All three shell completion sets passed syntax checks, and the Debian/Arch and Termux staging paths were checked.
+
+A signed F-Droid v1 snapshot (2026-12-17) yielded 5,151 stable app entries in a 57,290,752-byte cache. Termux was first in name-only search; exact search, policy and a download simulation resolved com.termux (1002). No phone was modified. In a separate synthetic local comparison (2,000 apps, three variants and three languages each, four in-process selective searches), cache size went from 26,926,591 to 8,224,768 bytes and median query time from 268 to 13 ms. These are fixture results, not a Termux benchmark.

@@ -25,7 +25,8 @@ options:
   --serial SERIAL       ADB serial; required with multiple devices
   --json                Emit newline-delimited JSON events
   --no-progress         Show stage messages only
-  -y, --yes             Skip uninstall confirmation, not Android authorization
+  -y, --yes             Skip repository installation, removal and cleanup
+                        prompts
   --simulate, --dry-run
                         Preview without downloads or device changes
 

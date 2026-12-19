@@ -24,8 +24,8 @@ class Workflow(unittest.TestCase):
  def test_reinstall_only_equal_not_downgrade(self):
   with patch.object(m,'catalog',return_value={'demo':self.p}),patch.object(m,'Backend',return_value=self.backend),patch.object(m,'download',return_value=self.root/'app.apk') as download,patch.object(m,'invoke_apkg'),patch.object(m,'cleanup_apk'):
    self.assertEqual(self.main(['install','demo']),0);download.assert_not_called()
-   self.assertEqual(self.main(['reinstall','demo']),0);download.assert_called_once();download.reset_mock();self.backend.version.return_value=8
-   self.assertEqual(self.main(['reinstall','demo']),0);download.assert_not_called()
+   self.assertEqual(self.main(['reinstall','demo','-y']),0);download.assert_called_once();download.reset_mock();self.backend.version.return_value=8
+   self.assertEqual(self.main(['reinstall','demo','-y']),0);download.assert_not_called()
  def test_repository_list_offline_and_upgradable(self):
   self.backend.installed.return_value=['com.example.app']
   with patch.object(m,'catalog',return_value={'demo':self.p}),patch.object(m,'Backend',side_effect=AssertionError('offline')):
@@ -63,7 +63,8 @@ class Workflow(unittest.TestCase):
    sources[source]={'url':'https://'+source+'.example','keyring':'key'};package=dict(self.p);package.pop('source_url');m.write_json(config/f'indexes/{source}.json',{'schema_version':1,'revision':1,'packages':[package]})
   m.write_json(config/'sources.json',sources)
   with patch.object(m,'CONFIG',config),contextlib.redirect_stdout(io.StringIO()):
-   with self.assertRaises(m.Failure):m.catalog(Mock())
+   self.assertEqual(len(m.catalog(Mock())),2)
+   with self.assertRaises(m.Failure):m.resolve_package(m.catalog(Mock()),'demo')
    selected=m.catalog(Mock(),'b');self.assertEqual(selected['demo']['source_name'],'b')
    self.assertEqual(self.main(['show','demo','--source','a']),0)
   older=dict(self.p,version_code=6);package=dict(self.p,variants=[self.p,older]);self.assertEqual(m.resolve_package({'demo':package},'demo=6')['version_code'],6)
@@ -104,7 +105,7 @@ class Workflow(unittest.TestCase):
   with patch.object(m,'Backend',side_effect=AssertionError('offline dry run')):self.assertEqual(self.main(['install',str(path),'--simulate'],'apkg'),0)
  def test_dpkg_style_actions_end_to_end(self):
   path=self.root/'app.apk'
-  with zipfile.ZipFile(path,'w') as z:z.writestr('AndroidManifest.xml',b'fixture')
+  with zipfile.ZipFile(path,'w') as z:z.writestr('AndroidManifest.xml','<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.app" android:versionCode="7"/>')
   self.backend.shell.return_value.stdout='package:/data/app/base.apk\n';self.backend.installed.return_value=['com.example.app']
   with patch.object(m,'Backend',return_value=self.backend):
    self.assertEqual(self.main(['-i',str(path)],'apkg'),0);self.backend.install.assert_called_once()

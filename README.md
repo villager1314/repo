@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/villager1314/repo/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/ci.yml)
 [![Pages](https://github.com/villager1314/repo/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/version-0.5.1-blue)](https://github.com/villager1314/repo/releases)
+[![Version](https://img.shields.io/badge/version-0.5.2-blue)](https://github.com/villager1314/repo/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Download verified APKs from signed repositories and install them through authorized ADB or Android host root. **APKM is the repository frontend; APKG is the installation backend.** The name APKM refers to this project, not the `.apkm` container format. APKG manages Android apps, not Arch Linux pkg archives. Standalone APKs and selected split-APK archive layouts are supported; see [archive support](docs/ARCHIVES.md).
@@ -139,11 +139,11 @@ man apkg
 
 Removal uses Android package IDs, requires confirmation or `--yes`, and normally deletes app data. Duplicate IDs are deduplicated, absent apps are skipped, and processing stops at the first failure. Successfully removed apps remain removed. Removal by Android package ID requires no repository index; friendly names use the cached catalog.
 
-Run `apkm` or `apkg` without arguments to show help. `-h` / `--help` shows help, `-v` / `--version` shows the version, and `-y` / `--yes` skips uninstall confirmation. Common global flags can appear before or after the command; use `--` for literal filenames.
+Run `apkm` or `apkg` without arguments to show help. `-h` / `--help` shows help, `-v` / `--version` shows the version, and `-y` / `--yes` skips repository install, removal and cleanup confirmations. Common global flags can appear before or after the command; use `--` for literal filenames.
 
-Help uses Chinese for `zh` locales and English otherwise. The manuals are English; runtime logs are still mostly Chinese. `LC_ALL=C` overrides other locale settings when requesting English help.
+Help uses Chinese for `zh` locales and English otherwise. The manuals are English; human-readable logs follow the locale. `LC_ALL=C` overrides other locale settings when requesting English help.
 
-## New in 0.5.1
+## Additional commands
 
 ```sh
 apkm show com.example.app
@@ -175,7 +175,7 @@ apkm source set-url fdroid https://mirrors.tuna.tsinghua.edu.cn/fdroid/repo
 
 TUNA and NYIST mirror F-Droid's main repository, not the third-party repositories listed above. Mirror switching retains the trusted key and rollback checks. APKs are deleted only after successful installation and installed-version confirmation. Failed installs and download-only operations retain them; `--keep-apk` preserves successful downloads. APKG never deletes user-supplied local APKs.
 
-Version 0.5.1 supports one-base APKM/APKS/XAPK archives through ADB and Android host root. OBB files are skipped with an explicit warning. Universal bundletool APKS work; multi-variant `toc.pb` sets use the optional `--bundletool JAR` adapter with Java installed separately. See [archive support](docs/ARCHIVES.md) for selection and limits. Updates do not bypass signing conflicts by uninstalling apps. The self-hosted APK repository starts empty; maintainers must add APKs they have permission to distribute.
+Version 0.5.2 supports one-base APKM/APKS/XAPK archives through ADB and Android host root. OBB files are skipped with an explicit warning. Universal bundletool APKS work; multi-variant `toc.pb` sets use the optional `--bundletool JAR` adapter with Java installed separately. See [archive support](docs/ARCHIVES.md) for selection and limits. Updates do not bypass signing conflicts by uninstalling apps. The self-hosted APK repository starts empty; maintainers must add APKs they have permission to distribute.
 
 ## Troubleshooting
 
@@ -202,6 +202,22 @@ Repository checks require `dpkg-deb`, APT, `gpgv` and `zstd`, and operate with i
 
 Licensed under [MIT](LICENSE).
 
-## Application name lookup (0.5.1)
+## Application name lookup (0.5.2)
 
-After upgrading, run `apkm update` once to populate multilingual metadata. Search matches all indexed names, summaries and descriptions; `--names-only` matches repository names, Android IDs and display names, while `--exact` matches a complete name. Installation, download, reinstall, upgrade with explicit names, show/info, versions and policy accept a unique complete display name. Quote names containing spaces: `apkm install "Example App"`. Android IDs and exact repository names take precedence. Duplicate display names produce candidates and stop before device access/download; use the listed repository name/package ID and --source where needed. No fuzzy installation or automatic translation is performed. Existing remove behavior is unchanged.
+After upgrading, run `apkm update` once to populate multilingual metadata. Search matches all indexed names, summaries and descriptions; `--names-only` matches repository names, Android IDs and display names, while `--exact` matches a complete name. Installation, download, reinstall, upgrade with explicit names, show/info, versions and policy accept a unique complete display name. Quote names containing spaces: `apkm install "Example App"`. All complete names and IDs participate in ambiguity checks. Duplicate display names produce candidates and stop before device access/download; use the listed repository name/package ID and --source where needed. No fuzzy installation or automatic translation is performed. Existing remove behavior is unchanged.
+
+## 0.5.2: search, confirmation and history
+
+Run `apkm update` once after upgrading. On successful refresh F-Droid moves from legacy JSON to a per-source SQLite cache with app-level translations. Search filters before decoding candidate records, ranks full names, prefixes, substrings and body matches, and prefers the current locale. Custom indexes stay in JSON.
+
+```sh
+apkm search Termux
+apkm policy Termux
+apkm install com.termux --source fdroid -s
+apkm install com.termux --source fdroid
+apkm history --limit 10
+```
+
+Sources coexist; use `--source` and the package ID for collisions. Run upgrades separately by source if candidates conflict. Repository installs, reinstalls and upgrades show one plan and total bytes (including cached files); scripts and JSON clients must supply `-y` when installing. Local paths and download-only operations do not prompt. Installation is sequential with no rollback. The planner considers SDK, ABI and required features. APKG checks the selected manifest ID and version against repository metadata before installation and verifies the installed version afterward.
+
+Transient APK transfer errors allow up to three attempts. Repeating the same command resumes partial files if the server honors Range; otherwise the file restarts. The entire file must match the signed SHA256. Clean also removes managed partials in the default cache. Concurrent writers sharing a configuration directory fail fast. Successful installs, upgrades and removals are recorded from this release onward in `$XDG_CONFIG_HOME/apkm/history.jsonl` (default `~/.config/apkm/history.jsonl`), without serials, local paths or URLs. Packages ship command and option completions for Bash, Zsh and Fish; enable your shell's completion system.

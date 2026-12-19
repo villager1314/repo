@@ -4,7 +4,7 @@ import argparse, base64, gzip, hashlib, io, json, os, shutil, subprocess, tarfil
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'site'
-VER='0.5.1'
+VER='0.5.2'
 PGP_KEY=None
 def call(cmd,**kw):return subprocess.run(cmd,check=True,**kw)
 def sign(path,key):
@@ -12,6 +12,12 @@ def sign(path,key):
   Path(str(path)+'.sig').write_bytes(bytes(PGP_KEY.sign(path.read_bytes())))
   return
  call(['gpg','--batch','--yes','--local-user',key,'--detach-sign','--output',str(path)+'.sig',str(path)])
+def completions(prefix):
+ for name in ('apkm','apkg'):
+  for shell,target in [('bash',f'bash-completion/completions/{name}'),('zsh',f'zsh/site-functions/_{name}'),('fish',f'fish/vendor_completions.d/{name}.fish')]:
+   dest=prefix/'share'/target
+   dest.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copy(ROOT/'completions'/f'{name}.{shell}',dest)
 def build(key,private_key=None):
  global PGP_KEY
  if private_key:
@@ -40,6 +46,7 @@ def build(key,private_key=None):
   with (public/'apkm.gpg').open('wb') as f:call(['gpg','--export',key],stdout=f)
  (public/'FINGERPRINT.txt').write_text(key+'\n')
  shutil.copy(public/'apkm.gpg',stage/'usr/share/apkm-keyring.gpg')
+ completions(stage/'usr')
  (stage/'DEBIAN').mkdir()
  (stage/'DEBIAN/control').write_text('Package: apkm\nVersion: '+VER+'-1\nArchitecture: all\nMaintainer: APKM Project <apkm@example.invalid>\nDepends: python3 (>= 3.9), adb, gpgv\nSection: utils\nPriority: optional\nDescription: Signed APK repository client and Android installer\n Provides apkm and apkg commands for ADB and Android host root installation.\n')
  deb=ROOT/'build'/f'apkm_{VER}-1_all.deb';call(['dpkg-deb','--root-owner-group','--build',str(stage),str(deb)])
