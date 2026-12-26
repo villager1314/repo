@@ -4,7 +4,7 @@ import argparse, base64, gzip, hashlib, io, json, os, shutil, subprocess, tarfil
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'site'
-VER='0.5.2'
+VER='0.5.3'
 PGP_KEY=None
 def call(cmd,**kw):return subprocess.run(cmd,check=True,**kw)
 def sign(path,key):
@@ -72,7 +72,7 @@ def build(key,private_key=None):
  raw=ROOT/'build'/'arch.tar'
  files=[]
  with tarfile.open(raw,'w',format=tarfile.PAX_FORMAT) as t:
-  info=f'pkgname = apkm\npkgbase = apkm\npkgver = {VER}-1\npkgdesc = Signed APK repository client and Android installer\nurl = https://villager1314.github.io/repo/\nbuilddate = {int(time.time())}\npackager = APKM Project\nsize = '+str(sum(p.stat().st_size for p in stage.rglob('*') if p.is_file() and 'DEBIAN' not in p.parts))+'\narch = any\nlicense = MIT\ndepend = python\ndepend = android-tools\ndepend = gnupg\n'
+  info=f'pkgname = apkm\npkgbase = apkm\npkgver = {VER}-1\npkgdesc = Signed APK repository client and Android installer\nurl = https://villager1314.github.io/apkm/\nbuilddate = {int(time.time())}\npackager = APKM Project\nsize = '+str(sum(p.stat().st_size for p in stage.rglob('*') if p.is_file() and 'DEBIAN' not in p.parts))+'\narch = any\nlicense = MIT\ndepend = python\ndepend = android-tools\ndepend = gnupg\n'
   b=info.encode();ti=tarfile.TarInfo('.PKGINFO');ti.size=len(b);ti.uid=ti.gid=0;t.addfile(ti,io.BytesIO(b))
   for p in sorted((stage/'usr').rglob('*')):
    if p.is_file():
@@ -81,7 +81,7 @@ def build(key,private_key=None):
     with p.open('rb') as f:t.addfile(ti,f)
  call(['zstd','-q','-f',str(raw),'-o',str(pkg)]);sign(pkg,key)
  binary=pkg.read_bytes();sig=base64.b64encode(Path(str(pkg)+'.sig').read_bytes()).decode()
- fields={'FILENAME':[pkg.name],'NAME':['apkm'],'BASE':['apkm'],'VERSION':[VER+'-1'],'DESC':['Signed APK repository client and Android installer'],'CSIZE':[str(len(binary))],'ISIZE':[str(sum(p.stat().st_size for p in stage.rglob('*') if p.is_file() and 'DEBIAN' not in p.parts))],'SHA256SUM':[hashlib.sha256(binary).hexdigest()],'PGPSIG':[sig],'URL':['https://villager1314.github.io/repo/'],'LICENSE':['MIT'],'ARCH':['any'],'BUILDDATE':[str(int(time.time()))],'PACKAGER':['APKM Project'],'DEPENDS':['python','android-tools','gnupg']}
+ fields={'FILENAME':[pkg.name],'NAME':['apkm'],'BASE':['apkm'],'VERSION':[VER+'-1'],'DESC':['Signed APK repository client and Android installer'],'CSIZE':[str(len(binary))],'ISIZE':[str(sum(p.stat().st_size for p in stage.rglob('*') if p.is_file() and 'DEBIAN' not in p.parts))],'SHA256SUM':[hashlib.sha256(binary).hexdigest()],'PGPSIG':[sig],'URL':['https://villager1314.github.io/apkm/'],'LICENSE':['MIT'],'ARCH':['any'],'BUILDDATE':[str(int(time.time()))],'PACKAGER':['APKM Project'],'DEPENDS':['python','android-tools','gnupg']}
  desc=''.join('%'+k+'%\n'+'\n'.join(v)+'\n\n' for k,v in fields.items()).encode()
  for arch in ['x86_64','aarch64']:
   dest=SITE/'arch'/arch;dest.mkdir(parents=True,exist_ok=True)

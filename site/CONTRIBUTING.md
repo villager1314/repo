@@ -1,6 +1,6 @@
 # Contributing
 
-[README](https://github.com/villager1314/repo/blob/main/README.md) · [Maintenance](https://github.com/villager1314/repo/blob/main/docs/MAINTAINING.md)
+[README](https://github.com/villager1314/apkm/blob/main/README.md) · [Maintenance](https://github.com/villager1314/apkm/blob/main/docs/MAINTAINING.md)
 
 Use the issue templates for bugs and feature requests. Include the client version, environment and a minimal reproduction. Check existing issues before opening a new one.
 

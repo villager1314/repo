@@ -1,13 +1,15 @@
 # APKM / APKG — Android APK manager
 
-[简体中文](https://github.com/villager1314/repo/blob/main/README.zh-CN.md) | English
+[Migrate an existing repository](https://villager1314.github.io/apkm/MIGRATION.md)
 
-[![CI](https://github.com/villager1314/repo/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/ci.yml)
-[![Pages](https://github.com/villager1314/repo/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/version-0.5.2-blue)](https://github.com/villager1314/repo/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/villager1314/repo/blob/main/LICENSE)
+[简体中文](https://github.com/villager1314/apkm/blob/main/README.zh-CN.md) | English
 
-Download verified APKs from signed repositories and install them through authorized ADB or Android host root. **APKM is the repository frontend; APKG is the installation backend.** The name APKM refers to this project, not the `.apkm` container format. APKG manages Android apps, not Arch Linux pkg archives. Standalone APKs and selected split-APK archive layouts are supported; see [archive support](https://github.com/villager1314/repo/blob/main/docs/ARCHIVES.md).
+[![CI](https://github.com/villager1314/apkm/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/apkm/actions/workflows/ci.yml)
+[![Pages](https://github.com/villager1314/apkm/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/apkm/actions/workflows/pages.yml)
+[![Version](https://img.shields.io/badge/version-0.5.3-blue)](https://github.com/villager1314/apkm/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/villager1314/apkm/blob/main/LICENSE)
+
+Download verified APKs from signed repositories and install them through authorized ADB or Android host root. **APKM is the repository frontend; APKG is the installation backend.** The name APKM refers to this project, not the `.apkm` container format. APKG manages Android apps, not Arch Linux pkg archives. Standalone APKs and selected split-APK archive layouts are supported; see [archive support](https://github.com/villager1314/apkm/blob/main/docs/ARCHIVES.md).
 
 ## Contents
 
@@ -19,7 +21,7 @@ Download verified APKs from signed repositories and install them through authori
 - [Troubleshooting](#troubleshooting)
 - [Development and releases](#development-and-releases)
 - [Documentation](#documentation)
-- [New commands and four-step review](https://github.com/villager1314/repo/blob/main/docs/COMMANDS.md)
+- [New commands and four-step review](https://github.com/villager1314/apkm/blob/main/docs/COMMANDS.md)
 
 ## Architecture
 
@@ -45,7 +47,7 @@ APKM resolves repository metadata, verifies downloads and reads live JSON events
 | Arch / Arch Linux ARM | Arch `any` package | x86_64, aarch64 |
 | Termux, standard `com.termux` prefix | Separate Termux `all` package | aarch64, x86_64 |
 
-CachyOS compatibility remains to be tested. Linux root, chroot root and PRoot simulated root do not grant Android host root. Physical Android installation/removal and native Arch/ARM64/Termux compatibility remain outside the completed test coverage; see [validation](https://github.com/villager1314/repo/blob/main/VALIDATION.md).
+CachyOS compatibility remains to be tested. Linux root, chroot root and PRoot simulated root do not grant Android host root. Physical Android installation/removal and native Arch/ARM64/Termux compatibility remain outside the completed test coverage; see [validation](https://github.com/villager1314/apkm/blob/main/VALIDATION.md).
 
 ## Install
 
@@ -62,7 +64,7 @@ Cross-check it through an independent trusted channel before trusting the key. A
 Download the key and install it after checking the fingerprint:
 
 ```sh
-curl -fL https://villager1314.github.io/repo/keys/apkm.gpg -o apkm.gpg
+curl -fL https://villager1314.github.io/apkm/keys/apkm.gpg -o apkm.gpg
 gpg --show-keys --with-fingerprint apkm.gpg
 sudo install -m 644 apkm.gpg /usr/share/keyrings/apkm.gpg
 ```
@@ -70,7 +72,7 @@ sudo install -m 644 apkm.gpg /usr/share/keyrings/apkm.gpg
 Add one line to `/etc/apt/sources.list.d/apkm.list`:
 
 ```text
-deb [arch=amd64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/repo/debian/amd64/ ./
+deb [arch=amd64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/apkm/debian/amd64/ ./
 ```
 
 For ARM64, replace both `amd64` occurrences with `arm64`.
@@ -94,7 +96,7 @@ Append to `/etc/pacman.conf`:
 ```ini
 [apkm]
 SigLevel = Required
-Server = https://villager1314.github.io/repo/arch/$arch/
+Server = https://villager1314.github.io/apkm/arch/$arch/
 ```
 
 ```sh
@@ -103,7 +105,7 @@ sudo pacman -Syu apkm
 
 ### Termux
 
-Follow [the Termux guide](https://github.com/villager1314/repo/blob/main/docs/TERMUX.md) for the dedicated repository, key setup and wireless ADB. Use `apt install --no-install-recommends apkm` to avoid Python's recommended development toolchain. Use Debian packages inside Debian/Ubuntu PRoot, and Termux packages in native Termux.
+Follow [the Termux guide](https://github.com/villager1314/apkm/blob/main/docs/TERMUX.md) for the dedicated repository, key setup and wireless ADB. Use `apt install --no-install-recommends apkm` to avoid Python's recommended development toolchain. Use Debian packages inside Debian/Ubuntu PRoot, and Termux packages in native Termux.
 
 ## Use
 
@@ -161,11 +163,11 @@ apkm clean -y
 
 `apkm list` now lists cached repository entries; device applications remain available through `apkg list`. `--installed` and `--upgradable` are limited to repository-known packages. APKG adds selected DPKG-style aliases; its `-s` means status, while APKM `-s` means simulation. Reinstall never silently downgrades. Holds are connection-scoped and only affect APKM upgrade.
 
-See the [command guide](https://github.com/villager1314/repo/blob/main/docs/COMMANDS.md) and [four-step feasibility/results review](https://github.com/villager1314/repo/blob/main/docs/FOUR-STEPS.md) for the exact implemented scope and deferred items. These tools do not implement Debian dependency resolution or complete DPKG compatibility.
+See the [command guide](https://github.com/villager1314/apkm/blob/main/docs/COMMANDS.md) and [four-step feasibility/results review](https://github.com/villager1314/apkm/blob/main/docs/FOUR-STEPS.md) for the exact implemented scope and deferred items. These tools do not implement Debian dependency resolution or complete DPKG compatibility.
 
 ## Trust and cache
 
-The production client supports the project's signed APKM index and F-Droid v1 JSON with detached GPG signatures. Generic signed-JAR adapters for IzzyOnDroid, Guardian, microG and NewPipe remain unimplemented; see [source compatibility](https://github.com/villager1314/repo/blob/main/docs/APK-SOURCES.md).
+The production client supports the project's signed APKM index and F-Droid v1 JSON with detached GPG signatures. Generic signed-JAR adapters for IzzyOnDroid, Guardian, microG and NewPipe remain unimplemented; see [source compatibility](https://github.com/villager1314/apkm/blob/main/docs/APK-SOURCES.md).
 
 Source addition, mirror switching and `apkm update` download and verify indexes. Search, info, install and upgrade read the verified local cache. The F-Droid main index is about 64 MB; incremental updates are not implemented. Each source replaces its cache instead of retaining historical copies. Duplicate configured sources can still occupy separate cache space.
 
@@ -175,11 +177,11 @@ apkm source set-url fdroid https://mirrors.tuna.tsinghua.edu.cn/fdroid/repo
 
 TUNA and NYIST mirror F-Droid's main repository, not the third-party repositories listed above. Mirror switching retains the trusted key and rollback checks. APKs are deleted only after successful installation and installed-version confirmation. Failed installs and download-only operations retain them; `--keep-apk` preserves successful downloads. APKG never deletes user-supplied local APKs.
 
-Version 0.5.2 supports one-base APKM/APKS/XAPK archives through ADB and Android host root. OBB files are skipped with an explicit warning. Universal bundletool APKS work; multi-variant `toc.pb` sets use the optional `--bundletool JAR` adapter with Java installed separately. See [archive support](https://github.com/villager1314/repo/blob/main/docs/ARCHIVES.md) for selection and limits. Updates do not bypass signing conflicts by uninstalling apps. The self-hosted APK repository starts empty; maintainers must add APKs they have permission to distribute.
+Version 0.5.2 supports one-base APKM/APKS/XAPK archives through ADB and Android host root. OBB files are skipped with an explicit warning. Universal bundletool APKS work; multi-variant `toc.pb` sets use the optional `--bundletool JAR` adapter with Java installed separately. See [archive support](https://github.com/villager1314/apkm/blob/main/docs/ARCHIVES.md) for selection and limits. Updates do not bypass signing conflicts by uninstalling apps. The self-hosted APK repository starts empty; maintainers must add APKs they have permission to distribute.
 
 ## Troubleshooting
 
-Start with `apkm doctor` and `adb devices`. See [the troubleshooting guide](https://github.com/villager1314/repo/blob/main/docs/TROUBLESHOOTING.md) for pairing failures, multiple devices, trust failures, APK signing conflicts, missing caches and Termux library mismatches.
+Start with `apkm doctor` and `adb devices`. See [the troubleshooting guide](https://github.com/villager1314/apkm/blob/main/docs/TROUBLESHOOTING.md) for pairing failures, multiple devices, trust failures, APK signing conflicts, missing caches and Termux library mismatches.
 
 ## Development and releases
 
@@ -188,19 +190,19 @@ python3 -m unittest discover -s tests -v
 python3 scripts/check_repositories.py
 ```
 
-Repository checks require `dpkg-deb`, APT, `gpgv` and `zstd`, and operate with isolated APT state. Builds additionally require signing tools. [Maintainer instructions](https://github.com/villager1314/repo/blob/main/docs/MAINTAINING.md) cover package builds, signing and release assets. GitHub Pages publishes `site/`; private signing keys must never enter the repository or CI.
+Repository checks require `dpkg-deb`, APT, `gpgv` and `zstd`, and operate with isolated APT state. Builds additionally require signing tools. [Maintainer instructions](https://github.com/villager1314/apkm/blob/main/docs/MAINTAINING.md) cover package builds, signing and release assets. GitHub Pages publishes `site/`; private signing keys must never enter the repository or CI.
 
-[Changelog](https://github.com/villager1314/repo/blob/main/CHANGELOG.md) · [Releases](https://github.com/villager1314/repo/releases) · [Contributing](https://github.com/villager1314/repo/blob/main/CONTRIBUTING.md) · [Report an issue](https://github.com/villager1314/repo/issues/new/choose)
+[Changelog](https://github.com/villager1314/apkm/blob/main/CHANGELOG.md) · [Releases](https://github.com/villager1314/apkm/releases) · [Contributing](https://github.com/villager1314/apkm/blob/main/CONTRIBUTING.md) · [Report an issue](https://github.com/villager1314/apkm/issues/new/choose)
 
 ## Documentation
 
-- [Termux](https://github.com/villager1314/repo/blob/main/docs/TERMUX.md), [F-Droid](https://github.com/villager1314/repo/blob/main/docs/FDROID.md), [other APK sources](https://github.com/villager1314/repo/blob/main/docs/APK-SOURCES.md): detailed guides currently in Chinese.
-- [Archive support](https://github.com/villager1314/repo/blob/main/docs/ARCHIVES.md): APKM/APKS/XAPK layout support, OBB behavior and examples.
-- [Troubleshooting](https://github.com/villager1314/repo/blob/main/docs/TROUBLESHOOTING.md), [maintenance](https://github.com/villager1314/repo/blob/main/docs/MAINTAINING.md), [contributing](https://github.com/villager1314/repo/blob/main/CONTRIBUTING.md): English.
-- [Validation](https://github.com/villager1314/repo/blob/main/VALIDATION.md): versioned test coverage and device limitations.
-- English man pages: [apkm](https://github.com/villager1314/repo/blob/main/docs/apkm.1), [apkg](https://github.com/villager1314/repo/blob/main/docs/apkg.1).
+- [Termux](https://github.com/villager1314/apkm/blob/main/docs/TERMUX.md), [F-Droid](https://github.com/villager1314/apkm/blob/main/docs/FDROID.md), [other APK sources](https://github.com/villager1314/apkm/blob/main/docs/APK-SOURCES.md): detailed guides currently in Chinese.
+- [Archive support](https://github.com/villager1314/apkm/blob/main/docs/ARCHIVES.md): APKM/APKS/XAPK layout support, OBB behavior and examples.
+- [Troubleshooting](https://github.com/villager1314/apkm/blob/main/docs/TROUBLESHOOTING.md), [maintenance](https://github.com/villager1314/apkm/blob/main/docs/MAINTAINING.md), [contributing](https://github.com/villager1314/apkm/blob/main/CONTRIBUTING.md): English.
+- [Validation](https://github.com/villager1314/apkm/blob/main/VALIDATION.md): versioned test coverage and device limitations.
+- English man pages: [apkm](https://github.com/villager1314/apkm/blob/main/docs/apkm.1), [apkg](https://github.com/villager1314/apkm/blob/main/docs/apkg.1).
 
-Licensed under [MIT](https://github.com/villager1314/repo/blob/main/LICENSE).
+Licensed under [MIT](https://github.com/villager1314/apkm/blob/main/LICENSE).
 
 ## Application name lookup (0.5.2)
 

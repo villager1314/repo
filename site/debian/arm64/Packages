@@ -208,3 +208,18 @@ Priority: optional
 Description: Signed APK repository client and Android installer
  Provides apkm and apkg commands for ADB and Android host root installation.
 
+Package: apkm
+Version: 0.5.3-1
+Architecture: all
+Maintainer: APKM Project <apkm@example.invalid>
+Depends: python3 (>= 3.9), adb, gpgv
+Filename: ./apkm_0.5.3-1_all.deb
+Size: 39948
+MD5sum: 89404fd5cda3adfad9a908e58f86ab5b
+SHA1: 9ec4fff0dd69b35d991454a177440177f2e653b6
+SHA256: dc0f5f1111ba6b6c77a820493aa1edec85b457002196683b14b1ac18f53d1e7e
+Section: utils
+Priority: optional
+Description: Signed APK repository client and Android installer
+ Provides apkm and apkg commands for ADB and Android host root installation.
+

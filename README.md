@@ -1,10 +1,12 @@
 # APKM / APKG — Android APK manager
 
+[Migrate an existing repository](docs/MIGRATION.md)
+
 [简体中文](README.zh-CN.md) | English
 
-[![CI](https://github.com/villager1314/repo/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/ci.yml)
-[![Pages](https://github.com/villager1314/repo/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/version-0.5.2-blue)](https://github.com/villager1314/repo/releases)
+[![CI](https://github.com/villager1314/apkm/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/apkm/actions/workflows/ci.yml)
+[![Pages](https://github.com/villager1314/apkm/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/apkm/actions/workflows/pages.yml)
+[![Version](https://img.shields.io/badge/version-0.5.3-blue)](https://github.com/villager1314/apkm/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Download verified APKs from signed repositories and install them through authorized ADB or Android host root. **APKM is the repository frontend; APKG is the installation backend.** The name APKM refers to this project, not the `.apkm` container format. APKG manages Android apps, not Arch Linux pkg archives. Standalone APKs and selected split-APK archive layouts are supported; see [archive support](docs/ARCHIVES.md).
@@ -62,7 +64,7 @@ Cross-check it through an independent trusted channel before trusting the key. A
 Download the key and install it after checking the fingerprint:
 
 ```sh
-curl -fL https://villager1314.github.io/repo/keys/apkm.gpg -o apkm.gpg
+curl -fL https://villager1314.github.io/apkm/keys/apkm.gpg -o apkm.gpg
 gpg --show-keys --with-fingerprint apkm.gpg
 sudo install -m 644 apkm.gpg /usr/share/keyrings/apkm.gpg
 ```
@@ -70,7 +72,7 @@ sudo install -m 644 apkm.gpg /usr/share/keyrings/apkm.gpg
 Add one line to `/etc/apt/sources.list.d/apkm.list`:
 
 ```text
-deb [arch=amd64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/repo/debian/amd64/ ./
+deb [arch=amd64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/apkm/debian/amd64/ ./
 ```
 
 For ARM64, replace both `amd64` occurrences with `arm64`.
@@ -94,7 +96,7 @@ Append to `/etc/pacman.conf`:
 ```ini
 [apkm]
 SigLevel = Required
-Server = https://villager1314.github.io/repo/arch/$arch/
+Server = https://villager1314.github.io/apkm/arch/$arch/
 ```
 
 ```sh
@@ -190,7 +192,7 @@ python3 scripts/check_repositories.py
 
 Repository checks require `dpkg-deb`, APT, `gpgv` and `zstd`, and operate with isolated APT state. Builds additionally require signing tools. [Maintainer instructions](docs/MAINTAINING.md) cover package builds, signing and release assets. GitHub Pages publishes `site/`; private signing keys must never enter the repository or CI.
 
-[Changelog](CHANGELOG.md) · [Releases](https://github.com/villager1314/repo/releases) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/villager1314/repo/issues/new/choose)
+[Changelog](CHANGELOG.md) · [Releases](https://github.com/villager1314/apkm/releases) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/villager1314/apkm/issues/new/choose)
 
 ## Documentation
 

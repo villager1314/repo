@@ -182,4 +182,4 @@
        fault 30). Stored  in  $XDG_CONFIG_HOME/apkm/history.jsonl  or  ˜/.con‐
        fig/apkm/history.jsonl.
 
-apkm 0.5.2                        2026‐12‐20                           [4mAPKM[24m(1)
+apkm 0.5.3                        2026‐12‐26                           [4mAPKM[24m(1)

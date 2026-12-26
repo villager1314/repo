@@ -1,5 +1,7 @@
 # 在 Termux 中使用 APKM / APKG
 
+[旧版软件源迁移指南](MIGRATION.md)
+
 为标准 `com.termux` 安装提供专用包，路径为 `/data/data/com.termux/files/usr`。
 Python 纯脚本包，Architecture: all；目标为 aarch64 和 x86_64 Termux。
 没有在真实 Termux 设备上测试，欢迎先试 doctor 和本地 APK 安装。
@@ -14,7 +16,7 @@ Termux 内的 Debian/Ubuntu PRoot 则继续使用对应的 Debian 包。
 pkg update
 pkg install curl gpgv
 mkdir -p "$PREFIX/share/keyrings" "$PREFIX/etc/apt/sources.list.d"
-curl -fL https://villager1314.github.io/repo/keys/apkm.gpg -o "$PREFIX/share/keyrings/apkm.gpg"
+curl -fL https://villager1314.github.io/apkm/keys/apkm.gpg -o "$PREFIX/share/keyrings/apkm.gpg"
 ```
 
 通过可信渠道核对公钥指纹：
@@ -33,7 +35,7 @@ gpg --show-keys --with-fingerprint "$PREFIX/share/keyrings/apkm.gpg"
 添加专用源并安装：
 
 ```sh
-printf 'deb [signed-by=%s/share/keyrings/apkm.gpg] https://villager1314.github.io/repo/termux/ ./\n' "$PREFIX" > "$PREFIX/etc/apt/sources.list.d/apkm.list"
+printf 'deb [signed-by=%s/share/keyrings/apkm.gpg] https://villager1314.github.io/apkm/termux/ ./\n' "$PREFIX" > "$PREFIX/etc/apt/sources.list.d/apkm.list"
 apt update
 apt install --no-install-recommends apkm
 ```
@@ -44,7 +46,7 @@ apt install --no-install-recommends apkm
 ## 添加 APK 软件源
 
 ```sh
-apkm source add personal https://villager1314.github.io/repo/android/ --keyring "$PREFIX/share/apkm-keyring.gpg"
+apkm source add personal https://villager1314.github.io/apkm/android/ --keyring "$PREFIX/share/apkm-keyring.gpg"
 apkm update
 apkm --help
 apkg --help
@@ -100,7 +102,7 @@ apkm --mode root install org.fdroid.fdroid
 安装模式按设备 API 和 ABI 选择稳定版本，并检查必需设备功能。
 仅下载模式未连接设备，不能保证所选架构适合你的手机。
 工具先验证索引 GPG 签名，再核对 APK 大小和 SHA256；Android 负责安装及更新签名兼容性检查。
-第三方源和当前限制见 [F-Droid 说明](https://github.com/villager1314/repo/blob/main/docs/FDROID.md)。
+第三方源和当前限制见 [F-Droid 说明](https://github.com/villager1314/apkm/blob/main/docs/FDROID.md)。
 
 ## 镜像与缓存（apkm 0.3.0）
 
@@ -245,7 +247,7 @@ apkg install "$HOME/应用.apks"
 apkg --mode root install "$HOME/应用.xapk"
 ```
 
-仍需已授权的 ADB 或真正的安卓宿主 root。OBB 不部署；临时文件自动清理、原始归档保留。单套拆分包和 universal APKS 可用；多设备变体需要 --bundletool JAR 与 Java。详见 [归档说明](https://github.com/villager1314/repo/blob/main/docs/ARCHIVES.md)。安装前会解压归档中的 APK，需要足够临时空间；不添加 Java 或 Python 第三方依赖。
+仍需已授权的 ADB 或真正的安卓宿主 root。OBB 不部署；临时文件自动清理、原始归档保留。单套拆分包和 universal APKS 可用；多设备变体需要 --bundletool JAR 与 Java。详见 [归档说明](https://github.com/villager1314/apkm/blob/main/docs/ARCHIVES.md)。安装前会解压归档中的 APK，需要足够临时空间；不添加 Java 或 Python 第三方依赖。
 
 0.4.1 起默认 ADB：`apkg install 路径` 和 `apkm install 软件名` 可省略 `--mode adb`。root 仍使用 `--mode root`；`--mode auto` 可显式启用自动回退。
 
@@ -263,7 +265,7 @@ apkm cache-info
 apkm clean --simulate
 ```
 
-常用全局参数支持后置。多变体 APKS 可显式使用 --bundletool JAR，但 Java/JAR 不会默认安装；不要因此拉入不需要的大依赖。[完整命令](https://github.com/villager1314/repo/blob/main/docs/COMMANDS.md) · [四步核对](https://github.com/villager1314/repo/blob/main/docs/FOUR-STEPS.md)。
+常用全局参数支持后置。多变体 APKS 可显式使用 --bundletool JAR，但 Java/JAR 不会默认安装；不要因此拉入不需要的大依赖。[完整命令](https://github.com/villager1314/apkm/blob/main/docs/COMMANDS.md) · [四步核对](https://github.com/villager1314/apkm/blob/main/docs/FOUR-STEPS.md)。
 
 ## 应用名称检索（0.5.1）
 

@@ -1,14 +1,16 @@
 # APKM / APKG — Android APK 管理工具
 
+[旧版软件源迁移指南](docs/MIGRATION.md)
+
 [English](README.md) | 简体中文
 
 APKM 是 APK 源客户端，APKG 是安装后端。这里的 APKM 与 `.apkm` 容器格式无关；APKG 不管理 Arch 的 pkg 软件包。现支持独立 APK 及部分拆分 APK 归档，详见 [归档安装说明](docs/ARCHIVES.md)。
 
 可信源下载 → 校验 → ADB 或安卓宿主 root 安装。
 
-[![CI](https://github.com/villager1314/repo/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/ci.yml)
-[![Pages](https://github.com/villager1314/repo/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/repo/actions/workflows/pages.yml)
-[![Version](https://img.shields.io/badge/version-0.5.2-blue)](https://github.com/villager1314/repo/releases)
+[![CI](https://github.com/villager1314/apkm/actions/workflows/ci.yml/badge.svg)](https://github.com/villager1314/apkm/actions/workflows/ci.yml)
+[![Pages](https://github.com/villager1314/apkm/actions/workflows/pages.yml/badge.svg)](https://github.com/villager1314/apkm/actions/workflows/pages.yml)
+[![Version](https://img.shields.io/badge/version-0.5.3-blue)](https://github.com/villager1314/apkm/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 从签名 APK 软件源下载应用，通过 ADB 或安卓宿主 root 安装。
@@ -43,12 +45,8 @@ apkm 验证索引、选择应用并校验下载；安装和卸载交给 apkg 子
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库 `repo`，将本项目的内容上传到仓库根目录。
-2. 默认分支为 main；Settings → Pages → Source 选择 GitHub Actions。
-3. 自带工作流只发布 `site/`。不要把签名私钥上传到仓库。
-4. 发布后入口为 https://villager1314.github.io/repo/ 。如果用户名或仓库名不同，替换本文和 site/index.html 中的 URL。
+源代码仓库名为 **APKM**。GitHub Actions 发布 `site/`，个人主页仓库同步提供小写路径 [APKM 软件源](https://villager1314.github.io/apkm/)。发布时只同步公开文件，勿上传签名私钥。
 
-软件源已发布在 https://villager1314.github.io/repo/ ，由 GitHub Actions 更新。
 APK 源初始为空；不会默认转载第三方 APK。
 
 ## Termux 安装
@@ -61,7 +59,7 @@ APK 源初始为空；不会默认转载第三方 APK。
 ## Debian 安装
 
 仓库签名公钥指纹：`C198FBB87F5D87047E86DD24995549BDF64D01F9`。通过独立可信渠道交叉核对；README 与公钥来自同一网站不能作为独立认证。
-下载 `https://villager1314.github.io/repo/keys/apkm.gpg`，执行：
+下载 `https://villager1314.github.io/apkm/keys/apkm.gpg`，执行：
 
 ```sh
 sudo install -m 644 apkm.gpg /usr/share/keyrings/apkm.gpg
@@ -70,13 +68,13 @@ sudo install -m 644 apkm.gpg /usr/share/keyrings/apkm.gpg
 amd64 的 `/etc/apt/sources.list.d/apkm.list`：
 
 ```text
-deb [arch=amd64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/repo/debian/amd64/ ./
+deb [arch=amd64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/apkm/debian/amd64/ ./
 ```
 
 arm64 使用：
 
 ```text
-deb [arch=arm64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/repo/debian/arm64/ ./
+deb [arch=arm64 signed-by=/usr/share/keyrings/apkm.gpg] https://villager1314.github.io/apkm/debian/arm64/ ./
 ```
 
 ```sh
@@ -84,7 +82,7 @@ sudo apt update
 sudo apt install --no-install-recommends apkm
 ```
 
-也可以先安装随附的本地 deb：`sudo apt install ./apkm_0.5.2-1_all.deb`。
+也可以先安装随附的本地 deb：`sudo apt install ./apkm_0.5.3-1_all.deb`。
 包包含 apkm、apkg、两份 man 手册和 APK 源公钥。
 
 ## Arch / Arch Linux ARM 安装
@@ -101,7 +99,7 @@ sudo pacman-key --lsign-key FINGERPRINT
 ```ini
 [apkm]
 SigLevel = Required
-Server = https://villager1314.github.io/repo/arch/$arch/
+Server = https://villager1314.github.io/apkm/arch/$arch/
 ```
 
 ```sh
@@ -114,7 +112,7 @@ Arch ARM 目标为 aarch64，不支持 32 位 armv7。
 ## 添加 APK 源及安装
 
 ```sh
-apkm source add personal https://villager1314.github.io/repo/android/ --keyring /usr/share/apkm-keyring.gpg
+apkm source add personal https://villager1314.github.io/apkm/android/ --keyring /usr/share/apkm-keyring.gpg
 apkm update
 apkm search 关键字
 apkm info 软件名
@@ -223,7 +221,7 @@ LANG=C apkm --help
 - [故障排查](docs/TROUBLESHOOTING.md)：ADB 配对、多设备、公钥与签名、缓存、Termux 依赖。
 - [Termux](docs/TERMUX.md) · [F-Droid](docs/FDROID.md) · [第三方源适配](docs/APK-SOURCES.md)
 - [版本历史](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [验证范围](VALIDATION.md)
-- [发布与下载](https://github.com/villager1314/repo/releases)
+- [发布与下载](https://github.com/villager1314/apkm/releases)
 
 ## APKM / APKS / XAPK 安装（0.5.2）
 

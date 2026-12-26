@@ -108,4 +108,4 @@
        changes are recorded locally and can be read with apkm history. Concur‐
        rent APKG writers fail when busy.
 
-apkg 0.5.2                        2026‐12‐20                           [4mAPKG[24m(1)
+apkg 0.5.3                        2026‐12‐26                           [4mAPKG[24m(1)

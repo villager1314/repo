@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""APKM/APKG 0.5.2: signed APK repository client and Android install backend."""
+"""APKM/APKG 0.5.3: signed APK repository client and Android install backend."""
 import unicodedata
 import sqlite3
 import zlib
@@ -27,8 +27,8 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-VERSION = '0.5.2'
-BASE_URL = 'https://villager1314.github.io/repo'
+VERSION = '0.5.3'
+BASE_URL = 'https://villager1314.github.io/apkm'
 CONFIG = Path(os.environ.get('XDG_CONFIG_HOME', str(Path.home()/'.config'))) / 'apkm'
 CACHE = Path(os.environ.get('XDG_CACHE_HOME', str(Path.home()/'.cache'))) / 'apkm'
 MAX_INDEX = 8 * 1024 * 1024

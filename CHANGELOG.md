@@ -8,6 +8,11 @@ Versions below describe client behavior. Dates are omitted where the original re
 - Troubleshooting, maintenance and contribution guides; issue and pull-request templates.
 - CI checks and GitHub release publication with distinct Debian/Termux assets and checksums.
 
+## 0.5.3
+
+- Use https://villager1314.github.io/apkm/ for Debian, Arch Linux, Termux and the optional APK index.
+- Keep APKM and APKG commands, package identifiers and the signing key unchanged. See the [migration guide](https://villager1314.github.io/apkm/MIGRATION.md).
+
 ## 0.5.2
 
 - Refresh F-Droid once with apkm update for SQLite caching, deduplicated translations and ranked, localized search.
